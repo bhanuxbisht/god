@@ -1,78 +1,58 @@
-﻿# Bhagavad Gita Seva (Android)
+# Shrimad Web App
 
-A calm, offline-first scripture experience built with service-first intent.
+Cross-device scripture platform built from the existing Android dataset and audio assets.
 
-## What is implemented
+## Included in this version
 
-- Jetpack Compose UI for:
-  - Splash
-  - Chapter list (18 chapters)
-  - Chapter verse list
-  - Verse detail with Sanskrit, transliteration toggle behavior, meaning, philosophical note
-  - Search
-  - Bookmarks
-  - Settings
-- Offline-first local storage using Room.
-- DataStore-backed app settings:
-  - Language (`en` / `hi`)
-  - Font scale
-  - Dark mode
-  - Transliteration visibility
-  - Philosophical note visibility
-  - Daily shloka notification toggle
-- Daily shloka notification worker via WorkManager.
-- Last-read position persistence.
-- Text sharing for a verse.
+- Bhagavad Gita + Hanuman Chalisa library.
+- Chapter and verse navigation.
+- Verse detail with:
+  - Sanskrit
+  - Transliteration
+  - English and Hindi meaning
+  - Real-life practical insight
+- Verse-specific FAQ.
+- Scenario guidance form:
+  - choose life field
+  - describe current problem
+  - receive practical action plan
+- Shlok audio player:
+  - recitation (Hindi)
+  - meaning audio (Hindi)
+  - auto-detects missing audio.
+- Krishna Chat beta module with secure persona scaffolding.
 
-## Tech stack
+## Tech
 
-- `Kotlin`
-- `Jetpack Compose` + `Material3`
-- `Room`
-- `DataStore Preferences`
-- `WorkManager`
-- `Kotlinx Serialization`
+- Next.js (App Router)
+- TypeScript (strict)
+- API routes for scenario/chat
+- Security headers + CSP
 
-## Project structure
+## Run locally
 
-- `app/src/main/java/com/seva/scripture/MainActivity.kt`: Compose entry point and theme binding.
-- `app/src/main/java/com/seva/scripture/ScriptureApp.kt`: app container setup and notification scheduling.
-- `app/src/main/java/com/seva/scripture/ui/navigation/ScriptureNavHost.kt`: app screens and navigation flow.
-- `app/src/main/java/com/seva/scripture/ui/viewmodel/ScriptureViewModel.kt`: UI state orchestration.
-- `app/src/main/java/com/seva/scripture/data/local`: Room DB, entities, DAOs.
-- `app/src/main/java/com/seva/scripture/data/repository`: offline repository + settings repository.
-- `app/src/main/java/com/seva/scripture/data/seed`: serialization models for scripture seed.
-- `app/src/main/assets/data/gita/gita_seed.json`: initial scripture content.
+```bash
+npm install
+npm run dev
+```
 
-## Database schema
+Open `http://localhost:3000`.
 
-Core tables are generic, not Gita-hardcoded:
+## Quality checks
 
-- `scriptures`
-- `chapters`
-- `verses`
-- `translations`
-- `bookmarks`
-- `reading_progress`
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-This allows adding Ramayana, Upanishads, and other collections by inserting a new `scripture` with chapters/verses/translations.
+## Content source
 
-## Seed content status
+Data and audio are served from:
 
-- Chapter metadata for all 18 Bhagavad Gita chapters is included.
-- Verse payload is intentionally seeded with initial authentic verses (sample) for launch scaffolding.
-- The ingestion path supports full 700+ verse expansion without schema or UI rewrites.
+- `public/data/`
+- `public/audio/`
 
-## Extension plan (future scriptures)
+## Startup architecture
 
-1. Add new JSON seeds under `assets/data/<scripture_code>/`.
-2. Insert new row in `scriptures` and chapter/verse/translation records.
-3. Add scripture selector to home and route flows by `scriptureCode`.
-4. Add optional media tables for chanting/audio streams.
-5. Add language packs by expanding `translations.language_code`.
-
-## Notes
-
-- Notification permission (`POST_NOTIFICATIONS`) is declared for Android 13+.
-- Current share flow provides text sharing.
-- Share-as-image and full canonical 700+ verse dataset can be added next using this base architecture.
+See [`docs/STARTUP_ARCHITECTURE.md`](./docs/STARTUP_ARCHITECTURE.md).
